@@ -39,25 +39,32 @@ Le but du projet était de comprendre l’ensemble du code et pas juste une peti
 
 ### Découpage en module et plan des modules principaux :
 Dès le début du projet, nous avons eu beaucoup de discussions sur le résultat final attendu et comment nous allions nous répartir les tâches.  Un grand travail de recherche a été effectué, mais nous n’avions pas le sentiment d’avancer.  Finalement, un de nous a écrit des bouts de code, ce qui a permis un réel démarrage du projet.  C’est à ce moment que la décision a été prise de travailler ensemble avec des recherches plus ciblées pour chaque membre du groupe.  Avec le recul, une définition des objectifs à atteindre dans un laps de temps défini aurait permis de mettre en lumière les soucis de planning et y remédier plus rapidement. 
-Méthodologie de travail
+#### _Méthodologie de travail_
 Nous avons travaillé progressivement sur les différents aspects du programme, en groupe lors des sessions en présentiel (les jeudis) ou à distance via Discord. Une phase initiale de validation d’idées a été nécessaire pour tester la faisabilité de nos concepts.
-Le point de départ technique consistait à créer un programme gérant une mémoire partagée (via les fonctions shmget et shmat) et des sous-processus (via fork).  Les sous-processus écrivaient dans la mémoire partagée, tandis que le programme principal récupérait et affichait les données. Une version fonctionnelle initiale a été réalisée et améliorée avec l’aide de ChatGPT, ce qui nous a fourni une bonne base pour entamer le développement.
-Description des modules
+Le point de départ technique consistait à créer un programme gérant une mémoire partagée (via les fonctions `shmget` et `shmat`) et des sous-processus (via `fork`).  Les sous-processus écrivaient dans la mémoire partagée, tandis que le programme principal récupérait et affichait les données. Une version fonctionnelle initiale a été réalisée et améliorée avec l’aide de ChatGPT, ce qui nous a fourni une bonne base pour entamer le développement.
+#### _Description des modules_
 Le projet a été découpé en plusieurs modules, chacun ayant un rôle bien défini.
-Simulateur de voitures
+
+1. **Simulateur de voitures**
 Le premier module développé a été un simulateur de voiture en course. Il s’agissait initialement d’envoyer des temps de parcours d’une section de circuit. Ce module a nécessité de nombreux essais et ajustements pour atteindre une version fonctionnelle. Par la suite, il a été entièrement révisé pour simuler les qualifications, où les voitures peuvent rester immobilisées aux stands, contrairement aux courses.
 Une attention particulière a été apportée au simulateur pour le rendre le plus réaliste possible. Par exemple, les voitures démarrent avec une demi seconde de décalage au démarrage, le temps d’une section ne sera jamais de plus de 3 secondes de différences de la section précédente (pour simuler une certaine constance de la part du pilote).
-Contrôleur
+
+2. **Contrôleur**
 En parallèle, nous avons développé le contrôleur, qui constitue le cœur du programme. Il collecte les données des simulateurs, effectue les calculs nécessaires et gère les différentes phases de la course. Initialement, le contrôleur s’occupait également de l’affichage, mais cette approche a rapidement été abandonnée au profit d’un processus dédié : le gestionnaire d’écran.
-Gestionnaire d’écran
+
+3. **Gestionnaire d’écran**
 Ce module est responsable de l’affichage des données compilées par le contrôleur. Bien que simple en apparence, il a demandé un travail important, notamment pour rendre l’affichage clair et agréable. L’utilisation des codes d’échappement ANSI a été déterminante pour gérer efficacement les positions à l’écran et les couleurs, améliorant ainsi l’affichage.
-Programme principal
+
+4. **Programme principal**
 Le programme principal, initialement limité au lancement des sous-processus, a évolué pour intégrer des fonctions de gestion des fichiers, telles que le suivi des états du championnat ou l’enregistrement des résultats des qualifications et courses.
-Gestion du temps
+
+5. **Gestion du temps**
 Un module transversal dédié à la gestion des structures temporelles a été développé progressivement. Il comprend des fonctions permettant d’additionner, soustraire, comparer et convertir les temps en chaînes de caractères.
-Accès mémoire partagée
+
+6. **Accès mémoire partagée**
 En fin de développement, nous avons révisé les accès à la mémoire partagée pour respecter l’algorithme de Courtois. Des fonctions spécifiques ont été créées, garantissant la clarté et la fiabilité de ces opérations.
-Organisation finale
+
+7. **Organisation finale**
 À l’issue du projet, les fonctions ont été regroupées en catégories logiques :
 Gestion des structures de temps : manipulation des temps (addition, comparaison, conversion).
 Fonctions utilitaires : calcul des points gagnés, récupération des noms des pilotes, etc.
@@ -67,7 +74,7 @@ Contrôleur : cœur du programme, gestion de la course et des données.
 Simulations des voitures : simulation des courses et qualifications.
 Gestion de l’écran : affichage dynamique des résultats.
 
-Conclusion
+## Conclusion
 
 Êtes-vous parvenu à réaliser l’entièreté du travail demandé ?
 Oui, le programme répond entièrement au cahier des charges, il permet de simuler des essais libres, des qualifications ou une course de formule 1 en tenant compte des résultats des phases précédentes et calcul aussi les points après chaque course et tout au long du championnat. 
