@@ -1,5 +1,5 @@
 # Rapport : Projet Formule 1
-Travail de groupe réalisé par Arens Benjamin 2T, Simon s 2TL2 , Lamand Cyril s202387 2TL2, Lamand Gaylor s202372 2TM1
+Travail de groupe réalisé par Arens Benjamin HE 2T, Simon HE 2TL2 , Lamand Cyril HE202387 2TL2, Lamand Gaylor HE202372 2TM1
 ## Introduction
 Dans le cadre de notre cours de Systèmes d’Exploitation II, nous avons entrepris le développement d’un programme simulant un championnat de Formule 1. Ce projet représente un défi technique visant à combiner la gestion de processus, la synchronisation des données et la simulation d’un environnement dynamique, tout en respectant les spécificités du règlement de la Formule 1.
 
@@ -18,7 +18,7 @@ Le projet implique plusieurs dimensions techniques :
 
 * **Gestion des accès concurrents à  une mémoire partagée** : garantir la synchronisation des accès et l’atomicité des updates.
 
-Ce rapport présente l’approche méthodologique adoptée pour le développement de ce programme, les choix techniques réalisés, ainsi que les résultats obtenus. Nous décrirons également les défis rencontrés, notamment en matière de synchronisation des processus sous Linux, et les solutions mises en œuvre pour y répondre. Ce projet constitue une opportunité de mettre en pratique des concepts avancés de systèmes d’exploitation tout en explorant une application concrète et captivante.
+Ce rapport présente l’approche méthodologique adoptée pour le développement de ce programme, les choix techniques réalisés, ainsi que les résultats obtenus. Nous décrirons également les défis rencontrés, notamment en matière de synchronisation des processus sous `Linux`, et les solutions mises en œuvre pour y répondre. Ce projet constitue une opportunité de mettre en pratique des concepts avancés de systèmes d’exploitation tout en explorant une application concrète et captivante.
 
 ## Analyse du travail d'équipe : 
 
@@ -27,7 +27,7 @@ Ce rapport présente l’approche méthodologique adoptée pour le développemen
 Le projet s'est déroulé avec des sessions de travail hebdomadaires le jeudi en cours pratique, où chaque membre a pu partager ses idées et sa vision du projet. Des réunions supplémentaires ont eu lieu sur Discord pendant la période de blocus. 
 Nous avions prévu de découper le travail pour une répartition des tâches comme suit: 
 
-* Benjamin : Contribution active à l'affichage des résultats du programme; aide à l'explication et la compréhension des environnements Linux; support pour la configuration de CLion auprès des membres de l'équipe.
+* Benjamin : Contribution active à l'affichage des résultats du programme; aide à l'explication et la compréhension des environnements `Linux`; support pour la configuration de CLion auprès des membres de l'équipe.
 
 * Cyril : Avancement du projet sur la gestion des courses; gestion des processus partagés; création de plusieurs cours; restructuration du code pour améliorer la compréhension au sein du groupe.
 
@@ -35,7 +35,8 @@ Nous avions prévu de découper le travail pour une répartition des tâches com
 
 * Simon : Initiateur du projet avec un début de programme; mise en place des processus pour la génération de temps aléatoire; collaboration étroite avec Cyril pour la suite du développement; communication claire des modifications apportées.
 
-Le but du projet était de comprendre l’ensemble du code et pas juste une petite partie donc il nous semblait logique de travailler tous ensemble.
+Etant des novices en langage C, cette répartition des taches s'est vite révélée difficile à suivre par l'ensemble du groupe.  
+Nous avons donc décidé de travailler en même temps afin de mieux comprendre l’ensemble du code, plutôt que de nous limiter à des parties individuelles.
 
 ### Découpage en module et plan des modules principaux :
 Dès le début du projet, nous avons eu beaucoup de discussions sur le résultat final attendu et comment nous allions nous répartir les tâches.  Un grand travail de recherche a été effectué, mais nous n’avions pas le sentiment d’avancer.  Finalement, un de nous a écrit des bouts de code, ce qui a permis un réel démarrage du projet.  C’est à ce moment que la décision a été prise de travailler ensemble avec des recherches plus ciblées pour chaque membre du groupe.  Avec le recul, une définition des objectifs à atteindre dans un laps de temps défini aurait permis de mettre en lumière les soucis de planning et y remédier plus rapidement. 
@@ -68,24 +69,32 @@ Un module transversal dédié à la gestion des structures temporelles a été d
 
 6. **Accès mémoire partagée**
 
-En fin de développement, nous avons révisé les accès à la mémoire partagée pour respecter l’algorithme de Courtois. Des fonctions spécifiques ont été créées, garantissant la clarté et la fiabilité de ces opérations.
+En fin de développement, nous avons révisé les accès à la mémoire partagée pour respecter l’`algorithme de Courtois`. Des fonctions spécifiques ont été créées, garantissant la clarté et la fiabilité de ces opérations.
 
-7. **Organisation finale**
+#### _Organisation finale_
 
 À l’issue du projet, les fonctions ont été regroupées en catégories logiques :
-Gestion des structures de temps : manipulation des temps (addition, comparaison, conversion).
-Fonctions utilitaires : calcul des points gagnés, récupération des noms des pilotes, etc.
-Accès disque : gestion des fichiers liés aux états du championnat et aux résultats.
-Accès mémoire partagée : respect de l’algorithme de Courtois.
-Contrôleur : cœur du programme, gestion de la course et des données.
-Simulations des voitures : simulation des courses et qualifications.
-Gestion de l’écran : affichage dynamique des résultats.
+
+* **Gestion des structures de temps** : manipulation des temps (addition, comparaison, conversion).
+
+* **Fonctions utilitaires** : calcul des points gagnés, récupération des noms des pilotes, etc.
+
+* **Accès disque** : gestion des fichiers liés aux états du championnat et aux résultats.
+
+* **Accès mémoire partagée** : respect de l’`algorithme de Courtois`.
+
+* **Contrôleur** : cœur du programme, gestion de la course et des données.
+
+* **Simulations des voitures** : simulation des courses et qualifications.
+
+* **Gestion de l’écran** : affichage dynamique des résultats.
+
 
 ## Conclusion
 
 ### Êtes-vous parvenu à réaliser l’entièreté du travail demandé ?
-Oui, le programme répond entièrement au cahier des charges, il permet de simuler des essais libres, des qualifications ou une course de formule 1 en tenant compte des résultats des phases précédentes et calcul aussi les points après chaque course et tout au long du championnat. 
-De plus, nous avons, par certains points, dépassé la demande initiale, avec la mise en place d’une interface graphique.  Nous trouvions plus agréable de mettre cette interface en place.  Nous voulions que le programme soit facilement utilisable pour des personnes ayant des connaissances de base en linux.
+Oui, le programme répond entièrement au cahier des charges, il permet de simuler des essais libres, des qualifications ou une course de Formule 1 en tenant compte des résultats des phases précédentes et calcul aussi les points après chaque course et tout au long du championnat. 
+De plus, nous avons, par certains points, dépassé la demande initiale, avec la mise en place d’une interface graphique.  Nous trouvions plus agréable de mettre cette interface en place.  Nous voulions que le programme soit facilement utilisable pour des personnes ayant des connaissances de base en `Linux`.
 
 ### Principales difficultés rencontrées et solutions
 
@@ -127,6 +136,6 @@ Mais c'était un projet super chouette à développer.
 **Gaylor** : J’ai aimé les défis que le programme a apporté.  J’ai dû utiliser une tout autre méthodologie car je suis habitué à d’autres langages de programmation (Javascript, python, …).  J’ai l’habitude des travaux de groupes mais c’est la première fois que j’étais dans un groupe avec mon frère et c’était une chouette expérience. 
 On était une bonne équipe car parfois on était pas super concentré mais il y en avait toujours un pour nous rappeler à l'ordre sans mettre trop de pression.
 
-**Benjamin** : "Grâce à ce projet, j’ai appris pas mal de choses sur le fonctionnement de Linux et la création d’interfaces graphiques en ligne de commande. Par contre, avec la charge de travail des autres cours, je n’ai pas pu m’investir autant que je l’aurais voulu dans d’autres parties du code. Heureusement, on a bien bossé en équipe : chacun a apporté sa pierre à l’édifice, et grâce à mes camarades, on a réussi à résoudre des problèmes que je n’aurais pas pu gérer tout seul. C’était vraiment un travail de groupe où on s’est bien complétés."
+**Benjamin** : "Grâce à ce projet, j’ai appris pas mal de choses sur le fonctionnement de `Linux` et la création d’interfaces graphiques en ligne de commande. Par contre, avec la charge de travail des autres cours, je n’ai pas pu m’investir autant que je l’aurais voulu dans d’autres parties du code. Heureusement, on a bien bossé en équipe : chacun a apporté sa pierre à l’édifice, et grâce à mes camarades, on a réussi à résoudre des problèmes que je n’aurais pas pu gérer tout seul. C’était vraiment un travail de groupe où on s’est bien complété."
 
 
