@@ -1,5 +1,5 @@
 # Rapport : Projet Formule 1
-Travail de groupe réalisé par Arens Benjamin HE 2T, Simon HE 2TL2 , Lamand Cyril HE202387 2TL2, Lamand Gaylor HE202372 2TM1
+Travail de groupe réalisé par Arens Benjamin HE202247 2TM1, Dierickx Simon HE202205 2TL2, Lamand Cyril HE202387 2TL2, Lamand Gaylor HE202372 2TL1
 ## Introduction
 Dans le cadre de notre cours de Systèmes d’Exploitation II, nous avons entrepris le développement d’un programme simulant un championnat de Formule 1. Ce projet représente un défi technique visant à combiner la gestion de processus, la synchronisation des données et la simulation d’un environnement dynamique, tout en respectant les spécificités du règlement de la Formule 1.
 
