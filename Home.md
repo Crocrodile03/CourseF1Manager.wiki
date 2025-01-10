@@ -31,7 +31,7 @@ Nous avions prévu de découper le travail pour une répartition des tâches com
 
 * Cyril : Avancement du projet sur la gestion des courses; gestion des processus partagés; création de plusieurs cours; restructuration du code pour améliorer la compréhension au sein du groupe.
 
-* Gaylor : Documentation du code; explication de la gestion des processus partagés; implémentation des fichiers CSV; recherche sur la F1.
+* Gaylor : Documentation du code; explication de la gestion des processus partagés; implémentation des fichiers `CSV`; recherche sur la F1.
 
 * Simon : Initiateur du projet avec un début de programme; mise en place des processus pour la génération de temps aléatoire; collaboration étroite avec Cyril pour la suite du développement; communication claire des modifications apportées.
 
@@ -46,25 +46,32 @@ Le point de départ technique consistait à créer un programme gérant une mém
 Le projet a été découpé en plusieurs modules, chacun ayant un rôle bien défini.
 
 1. **Simulateur de voitures**
+
 Le premier module développé a été un simulateur de voiture en course. Il s’agissait initialement d’envoyer des temps de parcours d’une section de circuit. Ce module a nécessité de nombreux essais et ajustements pour atteindre une version fonctionnelle. Par la suite, il a été entièrement révisé pour simuler les qualifications, où les voitures peuvent rester immobilisées aux stands, contrairement aux courses.
 Une attention particulière a été apportée au simulateur pour le rendre le plus réaliste possible. Par exemple, les voitures démarrent avec une demi seconde de décalage au démarrage, le temps d’une section ne sera jamais de plus de 3 secondes de différences de la section précédente (pour simuler une certaine constance de la part du pilote).
 
 2. **Contrôleur**
+
 En parallèle, nous avons développé le contrôleur, qui constitue le cœur du programme. Il collecte les données des simulateurs, effectue les calculs nécessaires et gère les différentes phases de la course. Initialement, le contrôleur s’occupait également de l’affichage, mais cette approche a rapidement été abandonnée au profit d’un processus dédié : le gestionnaire d’écran.
 
 3. **Gestionnaire d’écran**
+
 Ce module est responsable de l’affichage des données compilées par le contrôleur. Bien que simple en apparence, il a demandé un travail important, notamment pour rendre l’affichage clair et agréable. L’utilisation des codes d’échappement ANSI a été déterminante pour gérer efficacement les positions à l’écran et les couleurs, améliorant ainsi l’affichage.
 
 4. **Programme principal**
+
 Le programme principal, initialement limité au lancement des sous-processus, a évolué pour intégrer des fonctions de gestion des fichiers, telles que le suivi des états du championnat ou l’enregistrement des résultats des qualifications et courses.
 
 5. **Gestion du temps**
+
 Un module transversal dédié à la gestion des structures temporelles a été développé progressivement. Il comprend des fonctions permettant d’additionner, soustraire, comparer et convertir les temps en chaînes de caractères.
 
 6. **Accès mémoire partagée**
+
 En fin de développement, nous avons révisé les accès à la mémoire partagée pour respecter l’algorithme de Courtois. Des fonctions spécifiques ont été créées, garantissant la clarté et la fiabilité de ces opérations.
 
 7. **Organisation finale**
+
 À l’issue du projet, les fonctions ont été regroupées en catégories logiques :
 Gestion des structures de temps : manipulation des temps (addition, comparaison, conversion).
 Fonctions utilitaires : calcul des points gagnés, récupération des noms des pilotes, etc.
@@ -76,11 +83,11 @@ Gestion de l’écran : affichage dynamique des résultats.
 
 ## Conclusion
 
-Êtes-vous parvenu à réaliser l’entièreté du travail demandé ?
+### Êtes-vous parvenu à réaliser l’entièreté du travail demandé ?
 Oui, le programme répond entièrement au cahier des charges, il permet de simuler des essais libres, des qualifications ou une course de formule 1 en tenant compte des résultats des phases précédentes et calcul aussi les points après chaque course et tout au long du championnat. 
 De plus, nous avons, par certains points, dépassé la demande initiale, avec la mise en place d’une interface graphique.  Nous trouvions plus agréable de mettre cette interface en place.  Nous voulions que le programme soit facilement utilisable pour des personnes ayant des connaissances de base en linux.
 
-Principales difficultés rencontrées et solutions
+### Principales difficultés rencontrées et solutions
 
 On a eu un peu de mal à savoir par où commencer mais Simon a fait des petits bouts de codes et les premières étapes de certains modules. Cela nous a encouragé et on s’est alors vraiment mis au travail.  Le travail en équipe requiert une certaine discipline que nous n’avions pas, de ce fait les délais pour la réalisation du projet ont été fortement allongés.
 
@@ -90,13 +97,13 @@ Nous avons aussi porté beaucoup d’importance à la compréhension de la formu
 
 Un autre problème a été la gestion du temps apporté chaque semaine au projet malgré le travail à fournir demandé par les autres cours.
 
-Un autre point est le manque d’information technique pour l’implémentation du projet.  Nous avions une grande liberté, peut-être un peu trop grande, ce qui nous a parfois amené à de grandes discussions pour savoir comment faire ceci ou cela.  Un exemple parmi d’autres: quel algorithme utilisé pour la gestion des accès à la mémoire partagée ?
+Un autre point est le manque d’information technique pour l’implémentation du projet.  Nous avions une grande liberté, peut-être un peu trop grande, ce qui nous a parfois amené à de grandes discussions pour savoir comment faire ceci ou cela.  Un exemple parmi d’autres: quel algorithme utilisé pour la gestion des accès à la mémoire partagée?
 
 Une autre source de discussion et de frustration était la cohérence du générateur aléatoire.  Dans la première version, chaque temps de section était totalement aléatoire, ce qui fait qu’un pilote pouvait être premier au tour 1 et dernier au tour 2 et redevenir premier au tour 3.  Il était quasi impossible de suivre la course ou de savoir si le programme fonctionnait correctement.  C’est pour cela que le temps des sections dépend du temps de la section précédente (à plus ou moins 2 secondes).
 
 Pour terminer, je parlerai des commentaires dans le code.  Au début, certains commentaires étaient en français et parfois en anglais.  Après réflexion, nous avons choisi de tout mettre en anglais pour faire “pro” et nous habituer à notre future vie d’informaticien en entreprise.
 
-Evolution future de l’application
+### Evolution future de l’application
 
 Dans le futur, nous pourrions ajouter: 
 
@@ -106,20 +113,20 @@ Dans le futur, nous pourrions ajouter:
 - Système de gestion des pneus (barre de dégradation) 
 - Performances des voitures tout au long de la course
 
-Conclusion personnelle 
+### Conclusion personnelle 
 
-Cyril : comme l’année dernière, il a été intéressant de travailler en groupe et de s’entraider malgré les différences de connaissances en C.  J’ai pris beaucoup de plaisir à la compréhension du sujet et cela m’a fait apprécier davantage la formule 1.
+**Cyril** : comme l’année dernière, il a été intéressant de travailler en groupe et de s’entraider malgré les différences de connaissances en C.  J’ai pris beaucoup de plaisir à la compréhension du sujet et cela m’a fait apprécier davantage la formule 1.
 J’ai aussi aimé discuter avec les autres groupes et comparer nos différentes façons de procéder.
 Je ne connaissais pas Simon et j’ai appris à le connaître, c’est une chouette rencontre par le biais de notre projet en commun.
 Je me suis aussi rendu compte de l’importance de bien planifier son travail.
 
-Simon : Je pense que ce projet était super chouette à coder et à mettre en place, cependant de mon point de vue je trouve que le choix du langage est un peu complexe.
+**Simon** : Je pense que ce projet était super chouette à coder et à mettre en place, cependant de mon point de vue je trouve que le choix du langage est un peu complexe.
 Pour ma part j'ai plus fait de C depuis 2 ans donc me remettre dans le bain était une rude épreuve et en plus de ça être avec les autres cours dont certains me prenait un temps considérable donc parfois sur une semaine j'apprenais quelque chose et la semaine suivante je devais réapprendre car j'avais oublié avec le reste.
 Mais c'était un projet super chouette à développer. 
 
-Gaylor : J’ai aimé les défis que le programme a apporté.  J’ai dû utiliser une tout autre méthodologie car je suis habitué à d’autres langages de programmation (Javascript, python, …).  J’ai l’habitude des travaux de groupes mais c’est la première fois que j’étais dans un groupe avec mon frère et c’était une chouette expérience. 
+**Gaylor** : J’ai aimé les défis que le programme a apporté.  J’ai dû utiliser une tout autre méthodologie car je suis habitué à d’autres langages de programmation (Javascript, python, …).  J’ai l’habitude des travaux de groupes mais c’est la première fois que j’étais dans un groupe avec mon frère et c’était une chouette expérience. 
 On était une bonne équipe car parfois on était pas super concentré mais il y en avait toujours un pour nous rappeler à l'ordre sans mettre trop de pression.
 
-Benjamin : "Grâce à ce projet, j’ai appris pas mal de choses sur le fonctionnement de Linux et la création d’interfaces graphiques en ligne de commande. Par contre, avec la charge de travail des autres cours, je n’ai pas pu m’investir autant que je l’aurais voulu dans d’autres parties du code. Heureusement, on a bien bossé en équipe : chacun a apporté sa pierre à l’édifice, et grâce à mes camarades, on a réussi à résoudre des problèmes que je n’aurais pas pu gérer tout seul. C’était vraiment un travail de groupe où on s’est bien complétés."
+**Benjamin** : "Grâce à ce projet, j’ai appris pas mal de choses sur le fonctionnement de Linux et la création d’interfaces graphiques en ligne de commande. Par contre, avec la charge de travail des autres cours, je n’ai pas pu m’investir autant que je l’aurais voulu dans d’autres parties du code. Heureusement, on a bien bossé en équipe : chacun a apporté sa pierre à l’édifice, et grâce à mes camarades, on a réussi à résoudre des problèmes que je n’aurais pas pu gérer tout seul. C’était vraiment un travail de groupe où on s’est bien complétés."
 
 
