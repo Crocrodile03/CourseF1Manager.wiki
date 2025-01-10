@@ -1,50 +1,43 @@
-Rapport : Projet formule 1
+# Rapport : Projet formule 1
 
-Introduction
+## Introduction
 Dans le cadre de notre cours de Systèmes d’Exploitation II, nous avons entrepris le développement d’un programme simulant un championnat de Formule 1. Ce projet représente un défi technique visant à combiner la gestion de processus, la synchronisation des données et la simulation d’un environnement dynamique, tout en respectant les spécificités du règlement de la Formule 1.
+
 Le championnat, tel que défini dans ce projet, inclut 22 Grands Prix, avec des formats variés de week-ends de course : classiques et spéciaux. Ces formats déterminent  les différentes phases du week-end : les essais libres, les qualifications, le sprint éventuel et la course elle-même. On devait gérer des éléments comme les secteurs de circuit, les arrêts aux stands, et les classements dynamiques en temps réel. La gestion des données, qu’il s’agisse des meilleurs temps par secteur ou des classements finaux, est un aspect central du projet.
-Par ailleurs, l’un des objectifs clés est de garantir la persistance des données pour permettre l’arrêt et la reprise du programme en cohérence avec la progression d’un week-end de course. 
+Par ailleurs, l’un des objectifs clés est de garantir la persistance des données pour permettre l’arrêt et la reprise du programme en cohérence avec la progression d’un week-end de course.
+
 Le projet implique plusieurs dimensions techniques :
-Simulation des épreuves de Formule 1 : gestion des essais, qualifications et courses, y compris le suivi des voitures en temps réel.
-Gestion des classements : mise à jour dynamique des résultats, calcul des écarts entre voitures et attribution de points pour le championnat.
-Paramétrage flexible : prise en compte des variations dans le format des courses et des circuits (nombre de tours et enchaînement des différentes phases).
-Synchronisation et persistance des données : assurer la cohérence des informations entre les séances et permettre la reprise du programme.
-Gestion des accès concurrents à  une mémoire partagée : garantir la synchronisation des accès et l’atomicité des updates.
+
+* **Simulation des épreuves de Formule 1** : gestion des essais, qualifications et courses, y compris le suivi des voitures en temps réel.
+
+* **Gestion des classements** : mise à jour dynamique des résultats, calcul des écarts entre voitures et attribution de points pour le championnat.
+
+* **Paramétrage flexible** : prise en compte des variations dans le format des courses et des circuits (nombre de tours et enchaînement des différentes phases).
+
+* **Synchronisation et persistance des données** : assurer la cohérence des informations entre les séances et permettre la reprise du programme.
+
+* **Gestion des accès concurrents à  une mémoire partagée** : garantir la synchronisation des accès et l’atomicité des updates.
+
 Ce rapport présente l’approche méthodologique adoptée pour le développement de ce programme, les choix techniques réalisés, ainsi que les résultats obtenus. Nous décrirons également les défis rencontrés, notamment en matière de synchronisation des processus sous Linux, et les solutions mises en œuvre pour y répondre. Ce projet constitue une opportunité de mettre en pratique des concepts avancés de systèmes d’exploitation tout en explorant une application concrète et captivante.
 
-Analyse du travail d'équipe : 
+## Analyse du travail d'équipe : 
 
-Plan d’application (???)
-
+### Plan d’application :
 
 Le projet s'est déroulé avec des sessions de travail hebdomadaires le jeudi en cours pratique, où chaque membre a pu partager ses idées et sa vision du projet. Des réunions supplémentaires ont eu lieu sur Discord pendant la période de blocus. 
 Nous avions prévu de découper le travail pour une répartition des tâches comme suit: 
 
-Benjamin :
-Contribution active à l'affichage des résultats du programme
-Aide à l'explication et la compréhension des environnements Linux
-Support pour la configuration de CLion auprès des membres de l'équipe
-Cyril :
-Avancement du projet sur la gestion des courses
-Gestion des processus partagés
-Création de plusieurs cours
-Restructuration du code pour améliorer la compréhension au sein du groupe
-Gaylor :
-Documentation du code
-Explication de la gestion des processus partagés
-Implémentation des fichiers CSV
-Recherche sur la F1
+* Benjamin : Contribution active à l'affichage des résultats du programme; aide à l'explication et la compréhension des environnements Linux; support pour la configuration de CLion auprès des membres de l'équipe.
 
+* Cyril : Avancement du projet sur la gestion des courses; gestion des processus partagés; création de plusieurs cours; restructuration du code pour améliorer la compréhension au sein du groupe.
 
-Simon :
-Initiateur principal du projet avec un programme déjà bien avancé
-Mise en place des processus pour la génération de code aléatoire
-Collaboration étroite avec Cyril pour la suite du développement
-Communication claire des modifications apportées
+* Gaylor : Documentation du code; explication de la gestion des processus partagés; implémentation des fichiers CSV; recherche sur la F1.
+
+* Simon : Initiateur du projet avec un début de programme; mise en place des processus pour la génération de temps aléatoire; collaboration étroite avec Cyril pour la suite du développement; communication claire des modifications apportées.
 
 Le but du projet était de comprendre l’ensemble du code et pas juste une petite partie donc il nous semblait logique de travailler tous ensemble.
 
-Découpage en module et plan des modules principaux 
+### Découpage en module et plan des modules principaux :
 Dès le début du projet, nous avons eu beaucoup de discussions sur le résultat final attendu et comment nous allions nous répartir les tâches.  Un grand travail de recherche a été effectué, mais nous n’avions pas le sentiment d’avancer.  Finalement, un de nous a écrit des bouts de code, ce qui a permis un réel démarrage du projet.  C’est à ce moment que la décision a été prise de travailler ensemble avec des recherches plus ciblées pour chaque membre du groupe.  Avec le recul, une définition des objectifs à atteindre dans un laps de temps défini aurait permis de mettre en lumière les soucis de planning et y remédier plus rapidement. 
 Méthodologie de travail
 Nous avons travaillé progressivement sur les différents aspects du programme, en groupe lors des sessions en présentiel (les jeudis) ou à distance via Discord. Une phase initiale de validation d’idées a été nécessaire pour tester la faisabilité de nos concepts.
@@ -119,8 +112,6 @@ Mais c'était un projet super chouette à développer.
 
 Gaylor : J’ai aimé les défis que le programme a apporté.  J’ai dû utiliser une tout autre méthodologie car je suis habitué à d’autres langages de programmation (Javascript, python, …).  J’ai l’habitude des travaux de groupes mais c’est la première fois que j’étais dans un groupe avec mon frère et c’était une chouette expérience. 
 On était une bonne équipe car parfois on était pas super concentré mais il y en avait toujours un pour nous rappeler à l'ordre sans mettre trop de pression.
-
-
 
 Benjamin : "Grâce à ce projet, j’ai appris pas mal de choses sur le fonctionnement de Linux et la création d’interfaces graphiques en ligne de commande. Par contre, avec la charge de travail des autres cours, je n’ai pas pu m’investir autant que je l’aurais voulu dans d’autres parties du code. Heureusement, on a bien bossé en équipe : chacun a apporté sa pierre à l’édifice, et grâce à mes camarades, on a réussi à résoudre des problèmes que je n’aurais pas pu gérer tout seul. C’était vraiment un travail de groupe où on s’est bien complétés."
 
